@@ -1,0 +1,31 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filip Neuwirth</title><meta name="description" content="Filip Neuwirth: fotografie a rodokmen"><style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{display:flex;font-family:Georgia,'Times New Roman',serif;background:#111}
+a{position:relative;flex:1;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;text-decoration:none;color:#fff;transition:flex .5s ease;min-height:0}
+@media(hover:hover){a:hover{flex:1.35}}a:focus-visible{outline:3px solid #efb45f;outline-offset:-3px}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s ease}a:hover .bg{transform:scale(1.04)}
+#tree .bg{background-color:#d9c7a0;background-image:radial-gradient(circle at 30% 30%,#eadbb8,transparent 60%),radial-gradient(circle at 75% 70%,#c4ab7c,transparent 55%);filter:sepia(.2)}
+a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(20,14,8,.78))}
+.t{position:relative;z-index:1;text-align:center;padding:0 24px 12vh;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+h2{font-weight:400;font-size:clamp(2rem,4.5vw,3.6rem)}p{margin-top:.4rem;font:1rem/1.5 system-ui,sans-serif;opacity:.9}
+h1{position:fixed;z-index:3;top:28px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fbf8f2;color:#2b2620;font-weight:400;font-size:1.25rem;letter-spacing:.08em;padding:.6rem 1.4rem;border-radius:999px;box-shadow:0 4px 24px rgba(0,0,0,.25)}
+small{position:absolute;z-index:1;bottom:10px;left:12px;font:.72rem system-ui,sans-serif;opacity:.75}
+@media(max-width:700px){body{flex-direction:column}.t{padding-bottom:6vh}h1{top:14px;font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><h1>Filip Neuwirth</h1>
+<a id="tree" href="https://rodokmen.filipneuwirth.cz"><div class="bg"></div><div class="t"><h2>Rodokmen</h2><p>Jen pro rodinu, po přihlášení</p></div><small id="cap">Mapa se načítá…</small></a>
+<a id="photo" href="https://fotograf.filipneuwirth.cz"><div class="bg"></div><div class="t"><h2>Fotografie</h2><p>Svatby, portréty, děti a krajina</p></div></a>
+<script>
+const photos=["photos/haybales-walk.webp", "photos/forehead-kiss-dog.webp", "photos/meadow-walk.webp", "photos/above-the-clouds.webp", "photos/alpine-meadow.webp"], maps=[["Mullerova_mapa_Cech_13-Hloupetin.jpg", "Hloubětín"], ["Mullerova_mapa_Cech_18_Teyn.jpg", "Týn nad Vltavou"], ["Mullerova_mapa_Cech_14_Teinitz.jpg", "Týnec (Teinitz)"], ["Mullerova_mapa_Cech_10_Broumov.jpg", "Broumov"]];
+const pick=a=>a[Math.random()*a.length|0], rnd=()=>.42+Math.random()*.16;
+document.querySelector('#photo .bg').style.backgroundImage=`url(${pick(photos)})`;
+const el=document.querySelector('#tree .bg'), cap=document.getElementById('cap'), left=maps.slice(), fx=rnd(), fy=rnd();
+let img;
+function crop(){if(!img)return;const W=el.clientWidth,H=el.clientHeight,r=img.naturalHeight/img.naturalWidth,w=Math.max(W,H/r)*1.15,h=w*r;
+ el.style.backgroundSize=`${w}px ${h}px`;el.style.backgroundPosition=`${-(w-W)*fx}px ${-(h-H)*fy}px`}
+function load(){if(!left.length){cap.textContent='Mapa se nenačetla';return}
+ const [f,name]=left.splice(Math.random()*left.length|0,1)[0], i=new Image(), u='https://commons.wikimedia.org/wiki/Special:FilePath/'+f;
+ i.onload=()=>{img=i;el.style.backgroundImage=`url("${u}")`;crop();cap.textContent=name+' · Müllerova mapa Čech, 1720 · Wikimedia Commons'};i.onerror=load;i.src=u}
+load();addEventListener('resize',crop);
+</script></body></html>
