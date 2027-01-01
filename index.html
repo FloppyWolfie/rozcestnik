@@ -18,7 +18,7 @@ small{position:absolute;z-index:1;bottom:10px;left:12px;font:.72rem system-ui,sa
 <a id="tree" href="https://rodokmen.filipneuwirth.cz"><div class="bg"></div><div class="t"><h2>Rodokmen</h2><p>Jen pro rodinu, po přihlášení</p></div><small id="cap">Mapa se načítá…</small></a>
 <a id="photo" href="https://fotograf.filipneuwirth.cz"><div class="bg"></div><div class="t"><h2>Fotografie</h2><p>Svatby, portréty, děti a krajina</p></div></a>
 <script>
-const photos=["photos/haybales-walk.webp", "photos/forehead-kiss-dog.webp", "photos/meadow-walk.webp", "photos/above-the-clouds.webp", "photos/alpine-meadow.webp"], maps=[["Mullerova_mapa_Cech_13-Hloupetin.jpg", "Hloubětín"], ["Mullerova_mapa_Cech_18_Teyn.jpg", "Týn nad Vltavou"], ["Mullerova_mapa_Cech_14_Teinitz.jpg", "Týnec (Teinitz)"], ["Mullerova_mapa_Cech_10_Broumov.jpg", "Broumov"]];
+const photos=["photos/dune-figure.webp", "photos/above-the-clouds.webp"], maps=[["Mullerova_mapa_Cech_13-Hloupetin.jpg", "Hloubětín"], ["Mullerova_mapa_Cech_18_Teyn.jpg", "Týn nad Vltavou"], ["Mullerova_mapa_Cech_14_Teinitz.jpg", "Týnec (Teinitz)"], ["Mullerova_mapa_Cech_10_Broumov.jpg", "Broumov"]];
 const pick=a=>a[Math.random()*a.length|0], rnd=()=>.42+Math.random()*.16;
 document.querySelector('#photo .bg').style.backgroundImage=`url(${pick(photos)})`;
 const el=document.querySelector('#tree .bg'), cap=document.getElementById('cap'), left=maps.slice(), fx=rnd(), fy=rnd();
